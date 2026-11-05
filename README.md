@@ -1,44 +1,121 @@
-# 渡
+<div align="center">
+  <img src="assets/store/android/feature-graphic-1024x500.png" alt="渡：把此刻落下，等时间寄回来" width="100%" />
 
-“渡”是一款本地优先的日记与未来信应用，使用 React Native、WatermelonDB 以及 iOS、Android 原生能力构建。
+# 渡 DU
 
-当前发布优先级为中国大陆 Android 商店，其次为 iOS App Store 免费首发。两个平台共用业务与数据层，平台密钥和商店凭据只保存在发布机器。
+### 把此刻落下，等时间寄回来
 
-第一次接触 GitHub 或应用商店时，先阅读 [GitHub 与应用商店发布总指导书](docs/PUBLISHING_MASTER_GUIDE.md)。其中说明当前账号、仓库和分支状态，以及源码、凭据、安装包和商店资料分别应提交到哪里。
+一款本地优先的私人记录与未来信应用。<br />
+用时间、地点和生活中的事件串起记忆，让人在人生的不同阶段重新遇见自己。
+
+**不渡众生，唯己渡己。**
+
+当前状态：可运行开发版 · iOS / Android · 核心本地体验已完成
+</div>
+
+## 为什么做渡
+
+很多记忆由外部世界替我们保管。
+
+一条走过很多次的街、一场相似的秋雨、一首在某段生活里反复听到的歌，都可能在多年后突然唤回当时的自己。地点没有变，季节仍会回来，经历过那些事情的人却已经不同。同一个外部线索，也因此拥有了新的含义。
+
+渡希望保存这种变化。
+
+你可以在事情发生时写下一段文字、留住一张照片、一段声音或一个地点；也可以把想说的话寄往未来。等时间过去，再从日迹、未来信或地点脉络中回望，看到的既是过去发生了什么，也是自己如何走到今天。
+
+“不渡众生，唯己渡己”意味着，记录无须表演给任何人看。这里没有公开社交、点赞排行和连续打卡压力。写下、等待、重逢，构成一场只与自己有关的对话。
+
+## 记忆如何被重新唤起
+
+渡用生活中自然存在的线索组织记录，不要求用户先建立复杂的分类体系。
+
+| 记忆索引 | 留下什么 | 未来如何重逢 |
+| --- | --- | --- |
+| 时间 | 当天的感受、状态与选择 | 在日迹中看见变化，把话寄给未来的自己 |
+| 地点 | 一座城市、一条街、一次停留 | 回到同一地点时，对照不同阶段的心境 |
+| 季节 | 日期所携带的气候、节律与生活背景 | 在相似时节里重新理解当年的处境 |
+| 事件 | 一次相遇、告别、决定或普通日常 | 沿着记录、书架与长期事项看见前因后果 |
+
+地点、季节和事件不会替人解释人生。它们只是索引，真正发生变化的是回望它们的人。
+
+## 一次完整的自我对话
+
+1. **落笔**：在某个真实时刻记录文字、照片、录音、手书与地点。
+2. **日迹**：让已经发生的内容按时间自然沉淀，不必每天完成任务。
+3. **信**：把此刻无法回答的问题或想说的话，寄往一个月、一年或更远的未来。
+4. **远方**：沿着城市、地点、念想与长期事项，重新找到彼此相关的记忆。
+5. **我**：用书架、散页、隐私锁与备份管理自己的内容和数据。
+
+这五个入口共同形成一条路径：
+
+> 保存此刻 → 交给时间 → 在未来重逢 → 重新理解自己
+
+## 产品原则
+
+### 先写下来，再慢慢整理
+
+分类、标签和模板会帮助整理，也可能让人还没开始就先做选择。渡把文字和感受放在前面，时间、地点、书架与散页承担后续整理。
+
+### 本地优先，账号只是增强
+
+私人内容默认保存在设备本地，不注册账号也能完成核心记录。当前开发版不提供可对外承诺的账号同步，也不会把尚未完成的云端能力描述为已经上线。
+
+### 允许低频，拒绝制造内疚
+
+记录可以连续，也可以中断。渡不使用连续天数、红点轰炸和惩罚式提醒换取活跃度。想写时回来，已经足够。
+
+### 私人内容不承担社交任务
+
+渡不提供公开动态、点赞、评论与关注。产品关注人与过去和未来的自己如何相遇，不把私人表达变成可比较的内容。
 
 ## 当前能力
 
-- 日迹、信件、未来信、念想与副本
-- 书架、书内续写与自由散页
-- 本地照片、录音、手书和位置附件
-- 完整本地备份、校验、恢复与失败回滚
-- 生物识别锁、通知提醒和 Reduce Motion
+| 领域 | 已完成的核心能力 |
+| --- | --- |
+| 私人记录 | 文字、照片、录音、手书、日期与位置附件 |
+| 时间关系 | 日迹浏览、未来信创建、到达提醒与拆信体验 |
+| 长期整理 | 地点脉络、念想、副本、书架、书内续写与自由散页 |
+| 隐私保护 | 本地保存、生物识别锁、后台遮挡与日志敏感信息过滤 |
+| 数据责任 | 完整备份、SHA-256 校验、恢复前救援备份与失败回滚 |
+| 使用体验 | 通知提醒、权限降级、Reduce Motion 与真机适配 |
 
-用户正文和附件默认保存在设备本地。当前版本不提供账号同步，不应对外宣称数据已自动上传云端。
+核心本地体验已在 iPhone 14 Pro Max 上持续验收。最近一次完整自动化回归包含 **100 个 Jest 测试套件、607 个测试用例**。这些数字用于说明工程验证范围，不代表用户规模、留存或商业成绩。
 
-## iOS 开发
+## 项目边界
+
+渡仍处于开发与验证阶段，尚未公开上架。
+
+- 已完成：本地创作、未来信、地点聚合、内容整理、隐私锁、备份与恢复。
+- 正在推进：可选账号、端到端加密同步、媒体上传与恢复凭证。
+- 暂不加入：公开社交、连续打卡惩罚、利用私人正文投放广告、未经用户授权的 AI 内容分析。
+
+项目不会使用概念图冒充真实产品截图，也不会用未经验证的市场数字包装需求。
+
+## 隐私与数据
+
+渡将正文、媒体和位置视为私人数据。公开版本的收集范围、使用方式、设备权限与用户权利说明见 [隐私政策](docs/app-store/PRIVACY_POLICY.md)。
+
+<details>
+<summary><strong>开发、验证与发布资料</strong></summary>
+
+### 本地开发
 
 环境要求：
 
-- macOS
 - Node.js 22.11 或更高版本
-- Xcode 与对应 iOS Simulator
-- CocoaPods
+- iOS：macOS、Xcode、CocoaPods
+- Android：JDK 17、Android SDK 36、Build Tools 36.0.0、NDK 27.1
 
-安装依赖：
+安装依赖并运行 iOS：
 
 ```sh
 npm ci
 cd ios && pod install
-```
-
-运行：
-
-```sh
+cd ..
 npm run ios
 ```
 
-验证：
+运行验证：
 
 ```sh
 npm test -- --runInBand
@@ -46,55 +123,28 @@ npx tsc --noEmit
 npx eslint . --max-warnings=0
 ```
 
-## 发布前必填
-
-仓库不会包含证书、描述文件、App Store Connect API 密钥或其他私密凭据。首次归档前需要在本机补充：
-
-1. 将示例 Bundle ID 改为正式且长期不变的 Bundle ID。
-2. 在 Xcode 中选择有效的 Apple Developer Team。
-3. 在真机确认已接入的 `AppIcon.appiconset` 图标。
-4. 将仓库已验证的公开隐私政策、服务条款和支持页面 URL 填入 App Store Connect。
-
-逐步操作见 [iOS App Store 上架指导书](docs/IOS_PERSONAL_DEVELOPER_LAUNCH.md)。
-
-商店资料草稿见 [App Store 资料模板](docs/app-store/APP_STORE_METADATA.md)。
-
-## Android 开发
-
-环境要求：
-
-- Node.js 22.11 或更高版本
-- JDK 17
-- Android SDK 36、Build Tools 36.0.0 和 NDK 27.1
-
-生成 Google Play AAB：
+生成 Android Google Play AAB：
 
 ```sh
 cd android
 ./gradlew bundleRelease
 ```
 
-Release 签名从被 Git 忽略的 `android/keystore.properties` 读取，绝不能改回 debug 签名。逐步操作见 [Android Google Play 上架指导书](docs/ANDROID_GOOGLE_PLAY_LAUNCH.md)。
+### 发布资料
 
-Google Play 资料草稿见 [商店资料模板](docs/google-play/PLAY_STORE_METADATA.md) 和 [数据安全草稿](docs/google-play/DATA_SAFETY.md)。
+- [GitHub 与应用商店发布总指导书](docs/PUBLISHING_MASTER_GUIDE.md)
+- [iOS App Store 上架指导书](docs/IOS_PERSONAL_DEVELOPER_LAUNCH.md)
+- [Android Google Play 上架指导书](docs/ANDROID_GOOGLE_PLAY_LAUNCH.md)
+- [中国大陆 Android 上架指导书](docs/ANDROID_CHINA_STORES_LAUNCH.md)
+- [App Store 资料模板](docs/app-store/APP_STORE_METADATA.md)
+- [Google Play 资料模板](docs/google-play/PLAY_STORE_METADATA.md)
 
-中国大陆厂商商店发布见 [中国大陆 Android 上架指导书](docs/ANDROID_CHINA_STORES_LAUNCH.md) 和 [申报准备手册](docs/android-cn/STORE_SUBMISSION_PREPARATION.md)。
+仓库不包含证书、描述文件、App Store Connect API 密钥或生产签名文件。不要提交 `.env`、`.p8`、`.p12`、`.cer`、`.mobileprovision`、`android/keystore.properties` 或生产密钥库。
 
-## 数据与安全
+</details>
 
-- 数据库 schema 当前为 v14。
-- 完整备份使用 `.du-backup.json`，附件带 SHA-256 校验。
-- 恢复前会生成救援备份，失败时自动回滚。
-- 不要提交 `.env`、`.p8`、`.p12`、`.cer`、`.mobileprovision` 或生产签名文件。
+---
 
-## 当前验证
-
-提交发布版本前必须重新运行以下验证，不能依赖文档中的历史测试数量：
-
-```sh
-npm test -- --runInBand
-npx tsc --noEmit
-npx eslint . --max-warnings=0
-```
-
-还必须重新生成 iOS Release Archive 和 Android Release AAB，并在真实设备或商店测试渠道复验最终构建。
+<div align="center">
+  把此刻落下。多年以后，读懂当时的自己。
+</div>
