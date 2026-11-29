@@ -45,6 +45,7 @@ android/app/google-services.json
 # node.js
 #
 node_modules/
+.npm-cache/
 npm-debug.log
 yarn-error.log
 
