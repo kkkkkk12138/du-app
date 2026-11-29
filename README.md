@@ -12,6 +12,23 @@
 
 </div>
 
+## 下载 Android 演示版
+
+Android 用户可以前往
+[GitHub Releases](https://github.com/kkkkkk12138/du-app/releases)
+下载最新的 `du-android-demo-*.apk`。安装包无需上架应用商店，也不会像
+iOS 免费开发者签名那样在七天后失效。
+
+安装时，Android 可能要求允许浏览器或文件管理器“安装未知应用”。这是直接安装
+APK 的系统提示；授权仅需授予实际打开 APK 的应用。下载后可用同一 Demo 签名的
+较新版本覆盖安装，设备内本地数据仍建议先在应用中备份。
+
+该 APK 使用仓库公开的 Debug 签名自动构建，仅用于产品体验、开发测试和演示。
+它不是应用商店正式发行包，不用于提交 Google Play 或国内安卓应用商店。
+
+仓库维护者可在 **Actions → Android Demo APK → Run workflow** 手动生成新的永久
+Release。普通代码提交也会自动构建 APK，用于确认 Android 工程仍可编译。
+
 ## 产品从哪里开始
 
 很多记忆由外部世界替我们保管。

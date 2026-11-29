@@ -1,0 +1,115 @@
+name: Android Demo APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/android-demo-apk.yml"
+      - "android/**"
+      - "assets/**"
+      - "patches/**"
+      - "src/**"
+      - "App.tsx"
+      - "index.js"
+      - "package.json"
+      - "package-lock.json"
+  pull_request:
+    branches: [main]
+    paths:
+      - ".github/workflows/android-demo-apk.yml"
+      - "android/**"
+      - "assets/**"
+      - "patches/**"
+      - "src/**"
+      - "App.tsx"
+      - "index.js"
+      - "package.json"
+      - "package-lock.json"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: android-demo-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build installable demo APK
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Set up JDK
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Set up Gradle cache
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Install JavaScript dependencies
+        run: npm ci
+
+      - name: Build Android debug APK
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew :app:assembleDebug --no-daemon
+
+      - name: Package APK and checksum
+        shell: bash
+        run: |
+          VERSION="$(node -p "require('./package.json').version")"
+          APK_NAME="du-android-demo-${VERSION}-${GITHUB_RUN_NUMBER}.apk"
+          mkdir -p dist
+          cp android/app/build/outputs/apk/debug/app-debug.apk "dist/${APK_NAME}"
+          (
+            cd dist
+            sha256sum "${APK_NAME}" > "${APK_NAME}.sha256"
+          )
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: du-android-demo-${{ github.run_number }}
+          path: dist/*
+          if-no-files-found: error
+          retention-days: 30
+
+  release:
+    name: Publish permanent demo Release
+    if: github.event_name == 'workflow_dispatch'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Download verified APK
+        uses: actions/download-artifact@v4
+        with:
+          name: du-android-demo-${{ github.run_number }}
+          path: dist
+
+      - name: Create permanent GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          TAG="android-demo-${GITHUB_RUN_NUMBER}"
+          gh release create "${TAG}" dist/* \
+            --repo "${GITHUB_REPOSITORY}" \
+            --title "渡 Android Demo #${GITHUB_RUN_NUMBER}" \
+            --notes "Android 演示安装包。使用公开的 Debug 签名构建，仅用于测试与演示，不是应用商店正式发行版。安装后不会因 iOS 免费开发签名规则而在七天后失效。"
