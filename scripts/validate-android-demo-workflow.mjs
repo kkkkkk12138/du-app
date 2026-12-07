@@ -38,6 +38,7 @@ const workflowRequirements = [
 
 const gradleRequirements = [
   ['demo signing property', 'project.hasProperty("DU_DEMO_SIGNING")'],
+  ['demo signing condition', 'if (useDemoSigning) {'],
   ['demo debug signing', 'signingConfig signingConfigs.debug'],
 ];
 
