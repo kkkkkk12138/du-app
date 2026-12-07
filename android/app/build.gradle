@@ -10,6 +10,9 @@ if (releaseKeystorePropertiesFile.exists()) {
     }
 }
 
+def useDemoSigning = project.hasProperty("DU_DEMO_SIGNING") &&
+    project.property("DU_DEMO_SIGNING").toBoolean()
+
 /**
  * This is the configuration block to customize your React Native Android app.
  * By default you don't need to apply any configuration, just uncomment the lines you need.
@@ -120,7 +123,9 @@ android {
             signingConfig signingConfigs.debug
         }
         release {
-            if (releaseKeystorePropertiesFile.exists()) {
+            if (useDemoSigning) {
+                signingConfig signingConfigs.debug
+            } else if (releaseKeystorePropertiesFile.exists()) {
                 signingConfig signingConfigs.release
             }
             minifyEnabled enableProguardInReleaseBuilds
