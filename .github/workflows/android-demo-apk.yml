@@ -62,11 +62,17 @@ jobs:
       - name: Install JavaScript dependencies
         run: npm ci
 
-      - name: Build Android debug APK
+      - name: Build standalone Android demo APK
         working-directory: android
         run: |
           chmod +x gradlew
-          ./gradlew :app:assembleDebug --no-daemon
+          ./gradlew :app:assembleRelease -PDU_DEMO_SIGNING=true --no-daemon
+
+      - name: Verify embedded JavaScript bundle
+        shell: bash
+        run: |
+          APK_PATH="android/app/build/outputs/apk/release/app-release.apk"
+          unzip -l "${APK_PATH}" | grep -q "assets/index.android.bundle"
 
       - name: Package APK and checksum
         shell: bash
@@ -74,7 +80,7 @@ jobs:
           VERSION="$(node -p "require('./package.json').version")"
           APK_NAME="du-android-demo-${VERSION}-${GITHUB_RUN_NUMBER}.apk"
           mkdir -p dist
-          cp android/app/build/outputs/apk/debug/app-debug.apk "dist/${APK_NAME}"
+          cp android/app/build/outputs/apk/release/app-release.apk "dist/${APK_NAME}"
           (
             cd dist
             sha256sum "${APK_NAME}" > "${APK_NAME}.sha256"
@@ -112,4 +118,4 @@ jobs:
           gh release create "${TAG}" dist/* \
             --repo "${GITHUB_REPOSITORY}" \
             --title "渡 Android Demo #${GITHUB_RUN_NUMBER}" \
-            --notes "Android 演示安装包。使用公开的 Debug 签名构建，仅用于测试与演示，不是应用商店正式发行版。安装后不会因 iOS 免费开发签名规则而在七天后失效。"
+            --notes "Android 演示安装包。使用内置 JavaScript Bundle 的 Release 变体和公开 Demo 签名构建，可脱离 Metro 独立运行。仅用于测试与演示，不是应用商店正式发行版。"
