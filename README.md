@@ -10,6 +10,11 @@
 
 **不渡众生，唯己渡己。**
 
+**[在线体验原版「渡」](https://appetize.io/app/b_ta5badmvjn3hkdf2s5ktgiovs4?device=pixel7&osVersion=13.0&toolbar=false&language=zh&locale=zh_CN)** · [下载 Android 安装包](https://github.com/kkkkkk12138/du-app/releases/tag/android-demo-4)
+
+点击 **Tap to Start**，在浏览器中运行 Android 原版，无需安装。<br />
+云端演示每次最多 3 分钟，额度有限，请用示例文字体验，勿输入私人信息。
+
 </div>
 
 ## 下载 Android 演示版
