@@ -1,5 +1,13 @@
 <div align="center">
-  <img src="assets/store/android/feature-graphic-1024x500.png" alt="渡：把此刻落下，等时间寄回来" width="100%" />
+
+# [▶ 在线体验「渡」](https://appetize.io/app/b_ta5badmvjn3hkdf2s5ktgiovs4?device=pixel7&osVersion=13.0&toolbar=false&language=zh&locale=zh_CN)
+
+**无需安装** · 点击上方链接或下方封面，选择 **Tap to Start**。<br />
+按「继续」进入应用，点「落笔」写日记，或打开「信」看看示例来信。
+
+每次最多 3 分钟，请勿输入私人信息。额度用完可 [下载 Android 原版](https://github.com/kkkkkk12138/du-app/releases/tag/android-demo-4)。
+
+<a href="https://appetize.io/app/b_ta5badmvjn3hkdf2s5ktgiovs4?device=pixel7&amp;osVersion=13.0&amp;toolbar=false&amp;language=zh&amp;locale=zh_CN"><img src="assets/store/android/feature-graphic-1024x500.png" alt="渡：把此刻落下，等时间寄回来" width="100%" /></a>
 
 # 渡 DU
 
@@ -9,11 +17,6 @@
 用时间、地点和生活中的事件串起记忆，让人在人生的不同阶段重新遇见自己。
 
 **不渡众生，唯己渡己。**
-
-**[在线体验原版「渡」](https://appetize.io/app/b_ta5badmvjn3hkdf2s5ktgiovs4?device=pixel7&osVersion=13.0&toolbar=false&language=zh&locale=zh_CN)** · [下载 Android 安装包](https://github.com/kkkkkk12138/du-app/releases/tag/android-demo-4)
-
-点击 **Tap to Start**，在浏览器中运行 Android 原版，无需安装。<br />
-云端演示每次最多 3 分钟，额度有限，请用示例文字体验，勿输入私人信息。
 
 </div>
 
